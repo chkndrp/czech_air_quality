@@ -76,8 +76,6 @@ disable = [
     "too-many-locals",
     "too-many-positional-arguments",
     "too-many-instance-attributes",
-    "undefined-variable",
-    "import-error",
 ]
 
 [tool.pylint.basic]
