@@ -1,3 +1,5 @@
+#!/usr/bin/env python3
+
 #  Python library for processing AQI data from the CHMI OpenData portal.
 #  Copyright (C) 2026 chkndrp
 
