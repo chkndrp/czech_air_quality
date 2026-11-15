@@ -1,10 +1,11 @@
 __pycache__/
 
-.pytest_cache/
+build/
+*.egg-info/
+
 .venv/
-.vscode/
-.vscode-ctags
 .coverage
+.pytest_cache/
 
 docs/build/
 docs/_build/
