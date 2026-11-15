@@ -17,7 +17,7 @@ pip install czech_air_quality
 ```
 
 **Requirements:**
-- `Python` 3.10+
+- `Python` 3.11+
 - `requests` >= 2.28.0
 - `geopy` >= 2.3.0
 
