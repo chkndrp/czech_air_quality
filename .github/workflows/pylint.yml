@@ -3,7 +3,9 @@ name: Pylint
 on:
   push:
     paths:
-      - '**/*.py'
+      - "**/*.py"
+      - "pyproject.toml"
+      - ".github/workflows/pylint.yml"
   pull_request:
 
 permissions:
