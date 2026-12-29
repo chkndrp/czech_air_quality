@@ -23,9 +23,13 @@ from geopy.distance import geodesic
 from geopy.exc import GeocoderServiceError, GeocoderUnavailable
 from geopy.extra.rate_limiter import RateLimiter
 
+from . import const
 from .data_manager import DataManager
-from . import const, _warn
-from . import DataDownloadError, StationNotFoundError
+from .exceptions import (
+    DataDownloadError,
+    StationNotFoundError,
+    _warn
+)
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -431,13 +435,11 @@ class AirQualityCalculations:
                     "measurement_status": status,
                     "formatted_measurement": status,
                 }
-            else:
-                _LOGGER.debug(
-                    "Skipping suspiciously low value (%s) from %s. %s",
-                    value_float, alt_station.get("Name"),
-                    "Searching for better data"
-                )
-                continue
+            _LOGGER.debug(
+                "Skipping suspiciously low value (%s) from %s. %s",
+                value_float, alt_station.get("Name"),
+                "Searching for better data"
+            )
 
         return None
 

@@ -12,8 +12,15 @@
 #  GNU Lesser General Public License for more details.
 
 """
-Exceptions of the library.
+Exceptions and warnings of the library.
 """
+
+import warnings
+
+def _warn(message: str) -> None:
+    """Issue a runtime warning from the library."""
+    warnings.warn(message, category=RuntimeWarning, stacklevel=2)
+
 
 class AirQualityError(Exception):
     """Base exception for the czech_air_quality library."""

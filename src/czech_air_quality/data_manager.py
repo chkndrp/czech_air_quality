@@ -28,8 +28,12 @@ import tempfile
 import logging
 import requests
 
-from . import const, _warn
-from . import DataDownloadError, CacheError
+from . import const
+from .exceptions import (
+    DataDownloadError,
+    CacheError,
+    _warn
+)
 
 _LOGGER = logging.getLogger(__name__)
 

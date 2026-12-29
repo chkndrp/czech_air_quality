@@ -11,36 +11,19 @@
 #  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 #  GNU Lesser General Public License for more details.
 
-# Need to use _warn() in this library
-# pylint: disable=wrong-import-position
-
 """
 Provides a python client for retrieving and processing 
 current air quality data from the CHMI OpenData portal.
 """
 
-import warnings
-from importlib.metadata import version
-
-def _warn(message: str) -> None:
-    """
-    Wrapper for python warnings generated
-    by this library for the developer
-    """
-    warnings.warn(
-        message,
-        category=RuntimeWarning,
-        stacklevel=2
-    )
-
-__version__ = version("czech_air_quality")
-
+from .const import __version__
 from .exceptions import (
     AirQualityError,
     DataDownloadError,
     StationNotFoundError,
     PollutantNotReportedError,
-    CacheError
+    CacheError,
+    _warn
 )
 
 from .api import (
